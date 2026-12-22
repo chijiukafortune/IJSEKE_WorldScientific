@@ -14,7 +14,7 @@
   </info>
   <macro name="author">
     <names variable="author">
-      <name and="text" delimiter=", " delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="" et-al-min="11" et-al-use-first="10"/>
+      <name and="text" delimiter=", " delimiter-precedes-last="always" initialize-with=". " et-al-min="11" et-al-use-first="10"/>
       <et-al font-style="normal"/>
       <substitute><names variable="editor"/></substitute>
     </names>
