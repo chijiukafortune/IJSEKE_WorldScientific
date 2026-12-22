@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>IJSEKE World Scientific (custom numeric)</title>
+    <id>http://www.zotero.org/styles/ijseke-world-scientific-custom</id>
+    <link href="http://www.zotero.org/styles/ijseke-world-scientific-custom" rel="self"/>
+    <link href="https://www.worldscientific.com/page/ijseke/submission-guidelines" rel="documentation"/>
+    <author><name>Custom style for the TSC manuscript</name></author>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <summary>Numbered in order of citation; author initials first; abbreviated journal titles where available; DOIs omitted (author decision).</summary>
+    <updated>2026-12-22T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="" et-al-min="11" et-al-use-first="10"/>
+      <et-al font-style="normal"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="pages-proc">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="url-if-no-doi">
+    <choose><if variable="DOI" match="none"><text variable="URL"/></if></choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/></layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <choose>
+        <if type="article-journal article-magazine" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <group delimiter=" ">
+              <text variable="container-title" form="short" font-style="italic"/>
+              <group>
+                <text variable="volume" font-weight="bold"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text macro="year" prefix="(" suffix=")"/>
+              <text variable="page"/>
+            </group>
+            <text macro="url-if-no-doi"/>
+          </group>
+        </if>
+        <else-if type="paper-conference chapter" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <text variable="container-title" prefix="in "/>
+            <text macro="year"/>
+            <text macro="pages-proc"/>
+            <text macro="url-if-no-doi"/>
+          </group>
+        </else-if>
+        <else-if type="report book" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <group delimiter=" ">
+              <text variable="title" font-style="italic"/>
+              <group prefix="(" suffix=")" delimiter=", ">
+                <text variable="publisher"/>
+                <text variable="publisher-place"/>
+                <text macro="year"/>
+              </group>
+            </group>
+            <text variable="URL"/>
+            <date variable="accessed" prefix="(accessed " suffix=")">
+              <date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=", ">
+            <text macro="author"/>
+            <text variable="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <text macro="year" prefix="(" suffix=")"/>
+            <text macro="url-if-no-doi"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
